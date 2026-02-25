@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>1. Js</h2>
+    <p id="demo"></p>
+    <script>
+        const cars = ['Vanue','Volvo','BMW'];
+        document.getElementById("demo").innerHTML = cars;
+    </script>
+
+    <h2>2.</h2>
+    <p id="demo1"></p>
+    <script>
+        const cars1 = [];
+        cars1[0] = 'Vanue';
+        cars1[1] = 'Volvo';
+        cars1[2] = 'BMW';
+        document.getElementById("demo1").innerHTML = cars1;
+    </script>
+
+    <h2>3.</h2>
+    <p id="demo2"></p>
+    <script>
+        const cars2 = new Array('Vanue','BMW','Volvo');
+        document.getElementById("demo2").innerHTML = cars2;
+    </script>
+
+    <h2>4. Accessing Array Elements</h2>
+    <p id="demo3"></p>
+    <script>
+        const cars3 = ['Vanue','BMW','Volvo'];
+        const car = cars3[1];
+        document.getElementById("demo3").innerHTML = car;
+    </script>
+
+    <h2>5. Changing an Array Element</h2>
+    <p id="demo4"></p>
+    <script>
+        const cars4 = ['Vanue','BMW','Volvo'];
+        cars4[1] = "Audi";
+        document.getElementById("demo4").innerHTML = cars4;
+    </script>
+
+    <h2>6. Arrays are Objects</h2>
+    <p id="demo5"></p>
+    <script>
+        const person = ['Shubh','k',25];
+        const get1 = person[0];
+        document.getElementById("demo5").innerHTML = get1;
+    </script>
+
+    <h2>7. Objects use names to access its "members".</h2>
+    <p id="demo6"></p>
+    <script>
+        const person1 = {first_name:"Shubham",last_name:'k',age:25};
+        const personf = person1.first_name;
+        document.getElementById("demo6").innerHTML = personf;
+    </script>
+
+    <h2>8. The length Property</h2>
+    <p id="demo7"></p>
+    <script>
+        const fruits = ["Apple",'Mango','Orange'];
+        const fruitslen = fruits.length;
+        document.getElementById("demo7").innerHTML = fruitslen;
+    </script>
+
+    <h2>9. Accessing the First Array Element</h2>
+    <p id="demo8"></p>
+    <script>
+        const fruit = ["Apple",'Mango','Orange', 'Graps'];
+        const firstfruit = fruit[0];
+        document.getElementById("demo8").innerHTML = firstfruit;
+    </script>
+
+    <h2>10. Accessing the Last Array of Element</h2>
+    <p id="demo9"></p>
+    <script>
+        const fruitss = ["Apple",'Mango','Orange', 'Graps'];
+        const lastfruit = fruitss[fruitss.length - 1];
+        // const fruitlast = fruit[0];
+        document.getElementById("demo9").innerHTML = lastfruit;
+    </script>
+
+    <h2>11. Looping Array Elements</h2>
+    <p id="demo10"></p>
+    <script>
+        const fruitssss = ["Apple", 'Mango', 'Orange', 'Graps', 'Banana'];
+        let fLen = fruitssss.length;
+        let text = "<ul>";
+        for (let i = 0; i < fLen; i++) {
+            text += "<li>" + fruitssss[i] + "</li>";
+        }
+        text += "</ul>";
+
+        document.getElementById("demo10").innerHTML = text;
+    </script>
+
+    <h2>12. You can also use the Array.forEach() function:</h2>
+    <p id="demo11"></p>
+    <script>
+        const fr = ['Graps', "Apple", 'Orange', 'Mango', 'Banana'];
+        let texts = "<ul>";
+        fr.forEach(myFunction);
+        texts += "</ul>";
+        document.getElementById("demo11").innerHTML = texts;
+        
+        function myFunction(value) {
+            texts += "<li>" + value + "</li>";
+        }
+    </script>
+
+    <h2>13. Adding Array Elements</h2>
+    <p id="demo12"></p>
+    <script>
+        const fru = ['Graps', "Apple", 'Orange', 'Mango'];
+        // const frr = fru.push("Banana");
+
+        fru[fru.length] = "Banana";
+
+        document.getElementById("demo12").innerHTML = fru;
+    </script>
+
+    <h2>14. Associative Arrays</h2>
+    <p id="demo13"></p>
+    <script>
+        const per = [];
+        per[0] = "SSSSS";
+        per[1] = "kkkk";
+        per[2] = 25;
+
+        document.getElementById("demo13").innerHTML = per[0] + " " + per.length;
+    </script>
+
+    <h2>15. Associative Arrays</h2>
+    <p id="demo14"></p>
+    <script>
+        const points = new Array(20);
+        const point = [20];
+
+        document.getElementById("demo14").innerHTML = point;
+    </script>
+
+    <h2>16. Adding Array Elements</h2>
+    <p id="demo15"></p>
+    <script>
+        const fff = ['Graps', "Apple", 'Orange', 'Mango'];
+        const type = typeof fff;
+        document.getElementById("demo15").innerHTML = type;
+    </script>
+
+    <h2>17. Array.isArray()</h2>
+    <p id="demo16"></p>
+    <script>
+        const ff = ['Graps', "Apple", 'Orange'];
+        document.getElementById("demo16").innerHTML = Array.isArray(ff);
+    </script>
+
+    <h2>18. Array.isArray()</h2>
+    <p id="demo17"></p>
+    <script>
+        const fs = ['Graps', "Apple", 'Orange'];        
+        document.getElementById("demo17").innerHTML = fs instanceof Array;
+    </script>
+
+    <h2>19. Remove last()</h2>
+    <p id="demo18"></p>
+    <script>
+        const arrr = ['Graps', "Apple", 'Orange'];
+        const removelast = arrr.pop();
+        document.getElementById("demo18").innerHTML = arrr;
+    </script>
+
+    <h2>20. Remove two()</h2>
+    <p id="demo19"></p>
+    <script>
+        const arrrrrrrr = ['Graps', "Apple", 'Orange', 'Banana'];
+        const removetwo = arrrrrrrr.splice(0, 3);
+        
+        document.getElementById("demo19").innerHTML = arrrrrrrr;
+    </script>
+</body>
+</html>

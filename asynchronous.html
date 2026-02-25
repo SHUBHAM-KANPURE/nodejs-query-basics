@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <h2>1. Waiting for a Timeout</h2>
+        <p id="demo"></p>
+
+        <script>
+            setTimeout(myFunction, 3000);
+
+            function myFunction() {
+                document.getElementById('demo').innerHTML = "Hello js";
+            }
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <h2>2. Waiting for a Timeout</h2>
+        <p id="demo1"></p>
+
+        <script>
+            setTimeout(function() {myFun("Hello gyyssss")}, 2000);
+
+            function myFun(value) {
+                document.getElementById('demo1').innerHTML = value;
+            }
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <h2>3. Waiting for Intervals:</h2>
+        <p id="demo2"></p>
+
+        <script>
+            setInterval(myfunction, 1000);
+
+            function myfunction() {
+                let d = new Date();
+                document.getElementById('demo2').innerHTML = d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
+            }
+        </script>
+    </div>
+</body>
+</html>

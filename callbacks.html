@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <h1>1. Function Sequence</h1>
+        <!-- Js function are executed in the sequence they are called.. -->
+        <p id="demo"></p>
+        <script>
+            function display(some) {
+                document.getElementById('demo').innerHTML = some;
+            }
+            function myfirst() {
+                display("Hello");
+            }
+
+            function mySecond() {
+                display("Goodbye");
+            }
+
+            myfirst();
+            mySecond();
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <p id="demo1"></p>
+        <script>
+            function dis(data) {
+                document.getElementById('demo1').innerHTML = data;
+            }
+
+            function first() {
+                dis("Hyyyy");
+            }
+
+            function sec() {
+                dis("I am here");
+            }
+
+            sec();
+            first();
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <h2>2. Sequence Control</h2>
+        <!-- You could call a calculator function (myCalculator), save the result, and then call another function (myDisplayer) to display the result: -->
+        
+        <!-- The problem with the first example above, is that you have to call two functions to display the result. -->
+        <p id="demo3"></p>
+
+        <script>
+            function myDisplayer(datas) {
+                document.getElementById('demo3').innerHTML = datas;
+            }
+
+            function calculater(sum1, sum2) {
+                let sum = sum1 + sum2;
+                return sum;
+            }
+            
+            let result = calculater(5, 5);
+            myDisplayer(result);
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <h2> </h2>
+        <!-- Or, you could call a calculator function (myCalculator), and let the calculator function call the display function (myDisplayer): -->
+        
+        <!-- The problem with the second example, is that you cannot prevent the calculator function from displaying the result. -->
+        <p id="demo4"></p>
+
+        <script>
+            function myDisplay(datas) {
+                document.getElementById('demo4').innerHTML = datas;
+            }
+
+            function calculat(sum1, sum2) {
+                let sum = sum1 + sum2;
+                myDisplay(sum);
+            }
+            
+            calculat(5, 10);
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <h2>3. JavaScript Callbacks</h2>
+        <p id="demo5"></p>
+
+        <script>
+            function show(datasss) {
+                document.getElementById('demo5').innerHTML = datasss;
+            }
+
+            function cls(sum1, sum2, mycallback) {
+                let sum = sum1 + sum2;
+                mycallback(sum);
+            }
+
+            cls(25, 5, show);
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <h2>4. Remove nagetive number</h2>
+        <!-- Remove nagetive number  -->
+        <!-- In the example above, (x) => x >= 0 is a callback function. -->
+        <!-- It is passed to removeNeg() as an argument. -->
+        <p id="demo6"></p>
+
+        <script>
+            // jo bhi nagetive numbers honge wo remove kr deta h..
+            const myNumbers = [2, 5, 6, -9, 7, -8, -3, 1];
+
+            const posNumbers = removeNeg(myNumbers, (x) => x > 0);
+
+            document.getElementById('demo6').innerHTML = posNumbers;
+            
+            // yha par hamne jo removeNeg create kiya the wo use kiya...
+            function removeNeg(numbers, callback) {
+                // nd yaha ham blank arr create krte h...
+                const myArray = [];
+                for(const x of numbers) {
+                    if(callback (x)) {
+                        myArray.push(x);
+                    }
+                }
+                return myArray;
+            }
+        </script>
+    </div>
+</body>
+</html>
+

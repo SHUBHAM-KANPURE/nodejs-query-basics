@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <h2>1. Promise How To</h2>
+        <p id="demo"></p>
+
+        <script>
+            function myDisplayer(some) {
+                document.getElementById('demo').innerHTML = some;
+            }
+            let myPromise = new Promise(function(myResolve, myReject) {
+                let x = 0;
+
+                // The producing code (this may take some time)
+
+                if(x == 0) {
+                    myResolve("Ok");
+                } else {
+                    myReject("Error");
+                }
+            });
+
+            myPromise.then(
+                function(value) {myDisplayer(value);},
+                function(error) {myDisplayer(error);}
+            )
+        </script>
+    </div>
+    <br>
+
+    <div>
+        <h2></h2>
+        <h2>1. Promise How To</h2>
+        <p id="demo1"></p>
+
+        <script>
+            function myDisplayer(some) {
+                document.getElementById("demo1").innerHTML = some;
+            }
+
+            function getFile(myCallback) {
+            let req = new XMLHttpRequest();
+            req.open('GET', "mycar.html");
+            req.onload = function() {
+                if (req.status == 200) {
+                myCallback(req.responseText);
+                } else {
+                myCallback("Error: " + req.status);
+                }
+            }
+            req.send();
+            }
+
+            getFile(myDisplayer);
+        </script>
+    </div>
+</body>
+</html>
